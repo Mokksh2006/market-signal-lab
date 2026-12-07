@@ -1,0 +1,70 @@
+{
+  "source": "SYNTHETIC (not market data)",
+  "config": {
+    "ticker": "SPY",
+    "start": "2010-01-01",
+    "end": "2026-01-01",
+    "csv": null,
+    "synthetic": true,
+    "epochs": 30,
+    "seed": 42,
+    "device": "cpu",
+    "out": "runs/smoke"
+  },
+  "features": [
+    "ret_1",
+    "ret_5",
+    "ret_20",
+    "vol_5",
+    "vol_20",
+    "ma_gap_5",
+    "ma_gap_20",
+    "intraday_range",
+    "intraday_ret",
+    "volume_z20"
+  ],
+  "splits": {
+    "train": {
+      "rows": 1306,
+      "start": "2010-01-29",
+      "end": "2015-01-30",
+      "up_rate": 0.5068912710566615
+    },
+    "validation": {
+      "rows": 435,
+      "start": "2015-02-03",
+      "end": "2016-10-03",
+      "up_rate": 0.4827586206896552
+    },
+    "test": {
+      "rows": 436,
+      "start": "2016-10-05",
+      "end": "2018-06-06",
+      "up_rate": 0.5091743119266054
+    }
+  },
+  "epochs_run": 11,
+  "test_metrics": {
+    "train_up_rate": {
+      "accuracy": 0.5091743119266054,
+      "balanced_accuracy": 0.5,
+      "roc_auc": 0.5,
+      "log_loss": 0.6929892621199829,
+      "brier": 0.24992104427628717
+    },
+    "logistic_regression": {
+      "accuracy": 0.5206422018348624,
+      "balanced_accuracy": 0.5187547360444557,
+      "roc_auc": 0.4964637534730993,
+      "log_loss": 0.7002506740176987,
+      "brier": 0.25351300125530535
+    },
+    "pytorch_mlp": {
+      "accuracy": 0.5045871559633027,
+      "balanced_accuracy": 0.5066094131514692,
+      "roc_auc": 0.5124610591900312,
+      "log_loss": 0.692961449695625,
+      "brier": 0.24990887939929962
+    }
+  }
+}
